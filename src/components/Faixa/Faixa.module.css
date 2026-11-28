@@ -1,0 +1,18 @@
+.faixa {
+  height: 18px;
+  background-color: currentColor;
+  mask-repeat: repeat-x;
+  mask-position: left center;
+  -webkit-mask-repeat: repeat-x;
+  -webkit-mask-position: left center;
+}
+.meandro {
+  height: 20px;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M2 18V2h30v14H12V8h12' fill='none' stroke='black' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M2 18V2h30v14H12V8h12' fill='none' stroke='black' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+.ondas {
+  height: 16px;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpath d='M0 12C6 0 14 0 16 8s10 8 16-4' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpath d='M0 12C6 0 14 0 16 8s10 8 16-4' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E");
+}

@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# exemplos de variaveis (sem credenciais)
+!.env.example
+!.env.test.example
+
+# cypress
+cypress/videos
+cypress/screenshots

@@ -1,0 +1,34 @@
+.pagina {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: var(--bordo);
+}
+.cartao {
+  overflow: hidden;
+  border: 2px solid var(--marrom);
+  border-radius: 16px;
+  background: var(--creme-claro);
+}
+.greca {
+  color: var(--bordo);
+  background-color: var(--ambar);
+}
+.corpo {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 2rem;
+}
+.corpo h1 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+.icone {
+  font-size: 2.2rem;
+  color: var(--bordo);
+}
+.corpo a:hover {
+  color: var(--bordo);
+}

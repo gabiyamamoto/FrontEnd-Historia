@@ -1,0 +1,60 @@
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.topo h1 {
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+.total {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+.tabelaWrap {
+  overflow-x: auto;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+  background: #fff;
+}
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.tabela th,
+.tabela td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e6d9bd;
+  text-align: left;
+  vertical-align: middle;
+}
+.tabela th {
+  background: var(--creme);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tabela tr:last-child td {
+  border-bottom: 0;
+}
+.titulo {
+  min-width: 220px;
+  font-weight: 600;
+}
+.tag {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--ambar);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.acoes {
+  display: flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+}

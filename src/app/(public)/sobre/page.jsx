@@ -1,51 +1,74 @@
-import ListaIntegrantes from "@/components/sobre/ListaIntegrantes";
+"use client";
 
-export const metadata = { title: "Sobre nós" };
+import { Estado } from "@/components/Estados/Estados";
+import PageHero from "@/components/PageHero/PageHero";
+import { useCarregar } from "@/hooks/useCarregar";
+import { romano } from "@/lib/romano";
+import { listarIntegrantes } from "@/services/conteudoService";
+import styles from "./Sobre.module.css";
 
-export default function PaginaSobre() {
+const VALORES = [
+  {
+    titulo: "Missão",
+    texto:
+      "Aproximar estudantes do conhecimento histórico com conteúdo claro, confiável e acessível.",
+  },
+  {
+    titulo: "Visão",
+    texto:
+      "Ser uma referência de estudo de História para o Ensino Médio e os cursos técnicos.",
+  },
+  {
+    titulo: "Valores",
+    texto:
+      "Rigor, curiosidade, respeito à diversidade e uso responsável das fontes.",
+  },
+];
+
+export default function Sobre() {
+  const estado = useCarregar(listarIntegrantes);
   return (
     <>
-      <section className="container secao sobre-hero">
-        <div>
-          <p className="sobretitulo">O projeto</p>
-          <h1 className="titulo-pagina">Sobre nós</h1>
-          <p className="lead" style={{ maxWidth: 620 }}>
-            Este portal foi criado por estudantes do SENAI Valinhos como projeto escolar. A proposta é reunir em um só
-            lugar conteúdos da disciplina de História — notícias, dicas, vídeos e simulados — de forma acessível e
-            confiável.
-          </p>
+      <PageHero
+        etiqueta="Sobre nós"
+        titulo="Sobre o projeto"
+        texto="Um portal de História criado como Projeto Integrador do SENAI Valinhos."
+        cor="salvia"
+      />
+      <section className={`container ${styles.secao}`}>
+        <div className={styles.tres}>
+          {VALORES.map((v) => (
+            <article key={v.titulo} className={styles.valor}>
+              <h3>{v.titulo}</h3>
+              <p>{v.texto}</p>
+            </article>
+          ))}
         </div>
-        <div className="mvv">
-          <div className="bg-vinho"><h3>Missão</h3><p>Aproximar a História do dia a dia dos estudantes.</p></div>
-          <div className="bg-ouro"><h3>Visão</h3><p>Ser referência de estudo para a turma.</p></div>
-          <div className="bg-turquesa"><h3>Valores</h3><p>Fontes confiáveis, respeito e colaboração.</p></div>
-        </div>
-      </section>
 
-      <section className="bg-creme-claro secao-borda" style={{ borderBottom: "var(--borda)" }}>
-        <div className="container secao">
-          <div className="cabecalho-secao">
-            <h2 className="titulo-secao">A equipe</h2>
-            <small className="texto-suave">Por privacidade, mostramos apenas o primeiro nome e a função de cada integrante.</small>
-          </div>
-          <ListaIntegrantes />
-        </div>
-      </section>
-
-      <section className="container secao grade grade-2" style={{ alignItems: "center", gap: 40 }}>
-        <div>
-          <h2 className="titulo-secao">Como o projeto foi feito</h2>
-          <p style={{ marginTop: 14 }}>
-            Planejamos as páginas, escolhemos uma identidade visual inspirada na Roma Antiga e desenvolvemos o site com
-            Next.js, React e Clerk. As notícias são gerenciadas por um painel administrativo protegido.
-          </p>
-        </div>
-        <div className="cartao bg-tinta" style={{ borderColor: "var(--tinta)" }}>
-          <h3 style={{ fontSize: "1.3rem", marginBottom: 10 }}>Fale com a gente</h3>
-          <p style={{ margin: 0, fontSize: "0.92rem" }}>
-            Sugestões e correções podem ser enviadas pela coordenação do curso no SENAI Valinhos.
-          </p>
-        </div>
+        <h2 className={styles.titulo}>Equipe</h2>
+        <Estado estado={estado} vazio="Integrantes ainda não cadastrados.">
+          {(lista) => (
+            <div className={styles.equipe}>
+              {lista.map((i, n) => (
+                <article key={i.id} className={styles.integrante}>
+                  {i.urlFoto ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={i.urlFoto}
+                      alt={`Foto de ${i.nome}`}
+                      className={styles.foto}
+                    />
+                  ) : (
+                    <span className={styles.medalhao}>{romano(n + 1)}</span>
+                  )}
+                  <h3>{i.nome}</h3>
+                  <p className={styles.cargo}>{i.cargo}</p>
+                  <p>{i.descricaoCargo}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </Estado>
       </section>
     </>
   );

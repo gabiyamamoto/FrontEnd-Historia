@@ -1,20 +1,19 @@
+import { clerkClient, clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-const clerkConfigurado = (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || "").startsWith("pk_");
+// Protege as páginas /admin. As rotas da API fazem a própria verificação (lib/auth.js).
+export default clerkMiddleware(async (auth, req) => {
+  if (!req.nextUrl.pathname.startsWith("/admin")) return;
 
-const ehRotaProtegida = createRouteMatcher(["/admin/(.+)"]);
+  const { userId } = await auth();
+  if (!userId) return NextResponse.redirect(new URL("/login", req.url));
 
-const comClerk = clerkMiddleware(async (auth, req) => {
-  if (ehRotaProtegida(req)) {
-    await auth.protect({ unauthenticatedUrl: new URL("/admin", req.url).toString() });
+  const client = await clerkClient();
+  const user = await client.users.getUser(userId);
+  if (user.publicMetadata?.role !== "admin") {
+    return NextResponse.redirect(new URL("/acesso-negado", req.url));
   }
 });
-
-export default function proxy(req, evento) {
-  if (!clerkConfigurado) return NextResponse.next();
-  return comClerk(req, evento);
-}
 
 export const config = {
   matcher: [

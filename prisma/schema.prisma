@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Noticia {
+  id         Int      @id @default(autoincrement())
+  imagem     String
+  categoria  String
+  titulo     String
+  linhaFina  String
+  autor      String
+  data       DateTime
+  corpoTexto String
+
+  @@index([data])
+}
+
+model Carreira {
+  id        Int    @id @default(autoincrement())
+  numero    Int    @unique
+  titulo    String
+  descricao String
+  ondeAtua  String
+}
+
+model CursoTecnico {
+  id        Int    @id @default(autoincrement())
+  numero    Int    @unique
+  nome      String
+  descricao String
+}
+
+// tipo: COMO_ESTUDAR | APRENDIZAGEM | VESTIBULARES
+model Dica {
+  id        Int    @id @default(autoincrement())
+  tipo      String
+  numero    Int
+  nome      String
+  descricao String
+
+  @@unique([tipo, numero])
+}
+
+model Estagio {
+  id        Int    @id @default(autoincrement())
+  numero    Int    @unique
+  titulo    String
+  descricao String
+}
+
+model Questao {
+  id           Int           @id @default(autoincrement())
+  enunciado    String
+  explicacao   String
+  alternativas Alternativa[]
+}
+
+model Alternativa {
+  id        Int     @id @default(autoincrement())
+  texto     String
+  correta   Boolean @default(false)
+  questaoId Int
+  questao   Questao @relation(fields: [questaoId], references: [id], onDelete: Cascade)
+}
+
+model Video {
+  id        Int    @id @default(autoincrement())
+  url       String
+  categoria String
+  titulo    String
+  descricao String
+  fonte     String
+}
+
+model Integrante {
+  id             Int    @id @default(autoincrement())
+  urlFoto        String
+  nome           String
+  cargo          String
+  descricaoCargo String
+}
