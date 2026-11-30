@@ -1,0 +1,80 @@
+.secao {
+  padding-top: 3rem;
+}
+/* Linha do tempo vertical; em telas largas os cursos se alternam entre os lados. */
+.linha {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.linha::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.25rem;
+  width: 4px;
+  background: var(--bordo);
+}
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.marco {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--creme-claro);
+  border-radius: 50%;
+  background: var(--bordo);
+  color: var(--creme);
+  font-family: var(--fonte-titulo);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.cartao {
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+  background: var(--creme);
+}
+.cartao h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+@media (min-width: 900px) {
+  .linha {
+    gap: 2rem;
+  }
+  .linha::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .item {
+    grid-template-columns: 1fr 2.5rem 1fr;
+    gap: 1.5rem;
+  }
+  .marco {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cartao {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+  }
+  .item:nth-child(even) .cartao {
+    grid-column: 3;
+    text-align: left;
+  }
+}

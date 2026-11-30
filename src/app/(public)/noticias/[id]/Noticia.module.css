@@ -1,0 +1,69 @@
+.pagina {
+  padding-top: 2rem;
+}
+.migalhas {
+  margin-bottom: 1.5rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+.migalhas a:hover {
+  color: var(--bordo);
+}
+.artigo {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.categoria {
+  display: inline-block;
+  padding: 0.15rem 0.8rem;
+  border-radius: 999px;
+  background: var(--ambar);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.artigo h1 {
+  margin: 1rem 0;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+}
+.linhaFina {
+  font-size: 1.2rem;
+  color: var(--texto-suave);
+}
+.meta {
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+.greca {
+  color: var(--bordo);
+  opacity: 0.4;
+  margin-bottom: 1.5rem;
+}
+.imagem {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+}
+.texto {
+  margin-top: 2rem;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+.texto p + p {
+  margin-top: 1.2rem;
+}
+.voltar {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--marrom);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.voltar:hover {
+  background: var(--creme);
+}
