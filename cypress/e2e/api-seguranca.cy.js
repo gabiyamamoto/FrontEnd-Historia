@@ -1,4 +1,4 @@
-// Operações administrativas da API devem recusar requisições sem autenticação.
+// opeações de adm nao aceita requisição sem autenticação
 describe("Segurança da API de notícias", () => {
   it("retorna 401 em POST, PUT e DELETE sem login", () => {
     const opcoes = { failOnStatusCode: false, body: {} };

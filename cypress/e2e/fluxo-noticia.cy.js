@@ -1,6 +1,5 @@
 import { setupClerkTestingToken } from "@clerk/testing/cypress";
 
-// Fluxo obrigatório do Projeto Integrador: sem mocks, com Clerk e PostgreSQL reais.
 describe("Fluxo administrativo de notícias", () => {
   const titulo = `Notícia de teste E2E ${Date.now()}`;
   const noticia = {
@@ -18,7 +17,7 @@ describe("Fluxo administrativo de notícias", () => {
   });
 
   it("cadastra uma notícia pelo painel e a encontra no portal público", () => {
-    // 1 e 2. Login administrativo pela interface, com conta de teste do Clerk
+    //login administrativo por interface, com conta de teste do clerk
     setupClerkTestingToken();
     cy.visit("/login");
     cy.get('input[name="identifier"]').type(Cypress.env("ADMIN_EMAIL"));
@@ -28,11 +27,11 @@ describe("Fluxo administrativo de notícias", () => {
     });
     cy.contains("button", /continue|continuar/i).click();
 
-    // 3. Painel
+    // painel
     cy.location("pathname", { timeout: 20000 }).should("eq", "/admin");
     cy.contains("h1", "Notícias").should("be.visible");
 
-    // 4. Cadastro
+    // cadastro
     cy.contains("a", "Nova notícia").first().click();
     cy.get("#titulo").type(noticia.titulo);
     cy.get("#linhaFina").type(noticia.linhaFina);
@@ -45,18 +44,18 @@ describe("Fluxo administrativo de notícias", () => {
     cy.location("pathname").should("eq", "/admin");
     cy.contains('[data-cy="linha-noticia"]', titulo).should("be.visible");
 
-    // 5. Persistência real no PostgreSQL
+    // persiste no banco
     cy.task("buscarNoticiaNoBanco", titulo).then((registro) => {
       expect(registro, "registro no banco").to.not.equal(null);
       expect(registro.autor).to.eq(noticia.autor);
       expect(registro.categoria).to.eq(noticia.categoria);
       expect(registro.linhaFina).to.eq(noticia.linhaFina);
 
-      // 6. Listagem pública
+      // listagem pública
       cy.visit("/noticias");
       cy.contains("a", titulo).should("be.visible").click();
 
-      // 7. Página individual
+      // página individual
       cy.location("pathname").should("eq", `/noticias/${registro.id}`);
       cy.get('[data-cy="noticia-titulo"]').should("have.text", noticia.titulo);
       cy.get('[data-cy="noticia-linha-fina"]').should(
