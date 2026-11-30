@@ -1,0 +1,49 @@
+.secao {
+  padding-top: 3rem;
+}
+.grade {
+  display: grid;
+  gap: 1.5rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+  background: var(--creme);
+}
+.card h3 {
+  font-size: 1.15rem;
+}
+.destaque {
+  border: 4px double var(--bordo);
+}
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--marrom);
+}
+.player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.fonte {
+  margin-top: auto;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+}
+@media (min-width: 800px) {
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .destaque {
+    grid-column: 1 / -1;
+  }
+}
