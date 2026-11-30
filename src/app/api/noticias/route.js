@@ -3,14 +3,14 @@ import { prisma } from "@/lib/prisma";
 import { erro, ok, tratar } from "@/lib/resposta";
 import { validarNoticia } from "@/lib/validarNoticia";
 
-export const GET = tratar(async() => {
+export const GET = tratar(async () => {
     const noticias = await prisma.noticia.findMany({
-        orderBy: [{ data: "dsc" }, { id: "dsc" }],
+        orderBy: [{ data: "desc" }, { id: "desc" }],
     });
     return ok(noticias);
 });
 
-export const POST = tratar(async(req) => {
+export const POST = tratar(async (req) => {
     const acesso = await verificarAdmin();
     if (!acesso.autorizado) return erro(acesso.mensagem, acesso.status);
 
