@@ -1,0 +1,71 @@
+.secao {
+  padding-top: 3rem;
+}
+.tres {
+  display: grid;
+  gap: 1.25rem;
+}
+.valor {
+  padding: 1.5rem;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+  background: var(--creme);
+}
+.valor h3 {
+  margin-bottom: 0.5rem;
+  color: var(--bordo);
+  text-transform: uppercase;
+}
+.titulo {
+  margin: 3.5rem 0 1.5rem;
+  text-transform: uppercase;
+}
+.equipe {
+  display: grid;
+  gap: 1.25rem;
+}
+.integrante {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+  text-align: center;
+}
+.foto,
+.medalhao {
+  width: 110px;
+  height: 110px;
+  border: 3px solid var(--bordo);
+  border-radius: 50%;
+}
+.foto {
+  object-fit: cover;
+}
+.medalhao {
+  display: grid;
+  place-items: center;
+  background: var(--ambar);
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+.cargo {
+  color: var(--bordo);
+  font-weight: 700;
+}
+@media (min-width: 700px) {
+  .tres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .equipe {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .equipe {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
