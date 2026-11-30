@@ -1,4 +1,4 @@
-import { ptBR } from "date-fns/localizations";
+import { ptBR } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Cinzel, DM_Sans } from "next/font/google";
 import Toaster from "@/components/Toaster";
