@@ -1,0 +1,201 @@
+.hero {
+    background: var(--creme);
+    border-bottom: 2px solid var(--marrom);
+    padding-top: 3.5rem;
+}
+.heroGrade {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+    padding-bottom: 3rem;
+}
+.etiqueta {
+    margin-bottom: 1rem;
+    color: var(--bordo);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+}
+.hero h1 {
+    font-size: clamp(2rem, 7vw, 4.8rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--marrom);
+}
+.hero h1 span {
+    color: var(--bordo);
+}
+.lead {
+    max-width: 52ch;
+    margin-top: 1.25rem;
+    font-size: 1.1rem;
+}
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+.colunas {
+    display: none;
+    justify-content: center;
+    gap: 1rem;
+    height: 260px;
+    border-bottom: 10px solid var(--marrom);
+}
+.colunas i {
+    width: 56px;
+    align-self: flex-end;
+    height: 100%;
+    border-top: 14px solid var(--bordo);
+    background: repeating-linear-gradient(90deg, var(--ambar) 0 8px, #f3c97a 8px 16px);
+    border-radius: 6px 6px 0 0;
+}
+/* Seleciona o segundo elemento filho dentro de .colunas */
+.colunas i:nth-child(2) {
+  /* Define a altura do elemento em 85% da altura do elemento pai */
+  height: 85%;
+}
+.greca {
+    color: var(--bordo);
+    opacity: 0.35;
+}
+.secao{
+    padding-top: 4rem;
+}
+.titulo {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    text-transform: uppercase;
+}
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.todas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--bordo);
+  font-weight: 700;
+}
+.tres {
+  display: grid;
+  gap: 1.25rem;
+}
+.civ {
+  padding: 1.5rem;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+}
+.civ h3 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+.civFaixa {
+  color: currentColor;
+  opacity: 0.6;
+}
+.egito {
+  background: var(--creme);
+  color: var(--terracota);
+}
+.egito h3,
+.egito p {
+  color: var(--marrom);
+}
+.grecia {
+  background: var(--marrom);
+  color: var(--ambar);
+}
+.grecia h3,
+.grecia p {
+  color: var(--creme);
+}
+.roma {
+  background: var(--bordo);
+  color: var(--ambar);
+}
+.roma h3,
+.roma p {
+  color: var(--creme);
+}
+.periodos {
+  margin-top: 4rem;
+  padding: 3.5rem 0;
+  background: var(--marrom);
+}
+.tituloClaro {
+  margin-bottom: 1.5rem;
+  color: var(--creme);
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  text-transform: uppercase;
+}
+.linha {
+  display: grid;
+  gap: 0.75rem;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: seletor de apoio com especificidade menor definido depois */
+.linha span {
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  color: var(--marrom);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.atalho {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+  background: var(--creme-claro);
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.atalho:hover {
+  transform: translateY(-3px);
+  background: var(--creme);
+}
+.atalho svg {
+  margin-top: auto;
+  color: var(--bordo);
+  font-size: 1.5rem;
+}
+.cta {
+  margin-top: 4rem;
+  padding: 3rem 0;
+  background: var(--ambar);
+  border-block: 2px solid var(--marrom);
+}
+.ctaConteudo {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.ctaConteudo h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-transform: uppercase;
+}
+@media (min-width: 800px) {
+  .heroGrade {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .colunas {
+    display: flex;
+  }
+  .tres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .linha {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
