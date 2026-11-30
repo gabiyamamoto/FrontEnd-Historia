@@ -1,0 +1,52 @@
+.secao {
+  padding-top: 2.5rem;
+}
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.abas button {
+  padding: 0.6rem 1.3rem;
+  border: 2px solid var(--marrom);
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 700;
+}
+.lista {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lista li {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px solid var(--marrom);
+  border-radius: 14px;
+  background: var(--creme-claro);
+  border-left: 10px solid var(--cor);
+}
+.lista h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.15rem;
+}
+.num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--cor);
+  border: 2px solid var(--marrom);
+  font-weight: 700;
+}
+@media (min-width: 800px) {
+  .lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
