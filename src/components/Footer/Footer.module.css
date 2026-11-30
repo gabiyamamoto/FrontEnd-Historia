@@ -1,0 +1,60 @@
+.footer {
+  margin-top: 4rem;
+  background: var(--bordo);
+  color: var(--creme);
+}
+.greca {
+  color: var(--ambar);
+  opacity: 0.8;
+}
+.grade {
+  display: grid;
+  gap: 2rem;
+  padding: 2.5rem 0;
+}
+.marca {
+  margin-bottom: 0.5rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.paleta {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.paleta i {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--creme);
+}
+.grade nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 1rem;
+  align-content: start;
+}
+.grade nav a:hover {
+  color: var(--ambar);
+}
+.painel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  background: var(--marrom);
+  font-weight: 700;
+}
+.nota {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+@media (min-width: 800px) {
+  .grade {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
