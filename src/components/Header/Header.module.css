@@ -1,0 +1,130 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--creme-claro);
+  border-bottom: 2px solid var(--marrom);
+}
+.topo {
+  height: 6px;
+  background: var(--bordo);
+}
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 68px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--bordo);
+}
+.templo {
+  font-size: 2rem;
+}
+.logo strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.logo small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.menu {
+  flex: none;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--marrom);
+  border-radius: 8px;
+  background: var(--creme);
+  font-weight: 700;
+}
+.nav {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  padding-bottom: 0.75rem;
+}
+.nav.aberto {
+  display: flex;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+.nav a {
+  padding: 0.6rem 0.25rem;
+  font-weight: 500;
+}
+.nav a.ativo {
+  color: var(--bordo);
+  font-weight: 700;
+}
+.nav a.painel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: var(--marrom);
+  color: var(--creme);
+  font-weight: 700;
+  width: fit-content;
+}
+.nav a.painel:hover {
+  background: var(--bordo);
+}
+@media (max-width: 540px) {
+  .logo small {
+    display: none;
+  }
+  .logo strong {
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+  }
+  .templo {
+    font-size: 1.6rem;
+  }
+}
+.greca {
+  color: var(--ambar);
+  height: 12px;
+  opacity: 0.7;
+}
+@media (min-width: 1100px) {
+  .menu {
+    display: none;
+  }
+  .nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.1rem;
+    width: auto;
+    padding: 0;
+  }
+  .nav a {
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+    border-bottom: 3px solid transparent;
+  }
+  .nav a.ativo {
+    border-bottom-color: var(--ambar);
+  }
+  .nav a.painel {
+    margin: 0 0 0 0.5rem;
+    border-bottom: 0;
+    padding: 0.5rem 1rem;
+  }
+}
