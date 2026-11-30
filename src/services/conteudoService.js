@@ -11,12 +11,13 @@ import { lerComFallback} from './api';
 
 const dicasDoTipo = (tipo) => dicas.filter((d) => d.tipo === tipo);
 
-export const listarCarreiras = () => lerComFallback("/historia-cursos", cursosTecnicos);
+export const listarCarreiras = () => lerComFallback("/carreiras", carreiras);
+export const listarCursos = () => lerComFallback("/historia-cursos", cursosTecnicos);
 export const listarEstagio = () => lerComFallback("/estagio", estagio);
 export const listarVideos = () => lerComFallback("/videos", videos);
-export const listarIntegrantes = () => lerComFallback("?integrantes",integrantes);
+export const listarIntegrantes = () => lerComFallback("/integrantes", integrantes);
 
-export const listarDica = {
+export const listarDicas = {
     comoEstudar: () => lerComFallback("/dicas/como-estudar", dicasDoTipo("COMO ESTUDAR")),
     aprendizagem: () => lerComFallback("/dicas/aprendizagem", dicasDoTipo("APRENDIZAGEM")),
     vestibulares: () => lerComFallback("/dicas/vestibulares", dicasDoTipo("VESTIBULARES")),
