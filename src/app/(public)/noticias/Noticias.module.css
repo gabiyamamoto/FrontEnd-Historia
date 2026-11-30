@@ -1,0 +1,68 @@
+.secao {
+  padding-top: 2.5rem;
+}
+.busca {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--marrom);
+  border-radius: 10px;
+  background: var(--creme-claro);
+}
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.ordem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.ordem select {
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--marrom);
+  border-radius: 10px;
+  background: var(--creme-claro);
+  font-weight: 600;
+}
+.filtros button {
+  padding: 0.35rem 1rem;
+  border: 2px solid var(--marrom);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.filtros button.ativo {
+  background: var(--marrom);
+  color: var(--creme);
+}
+.grade {
+  display: grid;
+  gap: 1.25rem;
+}
+.nada {
+  padding: 2rem 0;
+  color: var(--texto-suave);
+}
+@media (min-width: 640px) {
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
