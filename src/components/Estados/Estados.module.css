@@ -1,0 +1,35 @@
+.caixa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--marrom);
+  border-radius: 14px;
+  background: var(--creme);
+  text-align: center;
+}
+.erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+.aviso {
+  margin-bottom: 1rem;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--ambar);
+  background: var(--creme);
+  font-size: 0.9rem;
+}
+.spinner {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 3px solid var(--creme);
+  border-top-color: var(--bordo);
+  border-radius: 50%;
+  animation: gira 0.8s linear infinite;
+}
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
