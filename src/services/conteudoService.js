@@ -5,7 +5,7 @@ import {
     estagio,
     integrantes,
     videos,
-} from "/data/dadosExemplo";
+} from "@/data/dadosExemplo";
 
 import { lerComFallback} from './api';
 
