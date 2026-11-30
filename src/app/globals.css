@@ -1,18 +1,27 @@
 :root {
-  --bordo: #8e1b30;
-  --bordo-escuro: #5e0f1f;
-  --creme: #fff3d6;
-  --creme-claro: #fffbf0;
-  --ambar: #e8a83c;
-  --marrom: #2a1810;
-  --salvia: #b8ccb9;
-  --turquesa: #7ec4cb;
-  --terracota: #a25b42;
-  --texto: #2a1810;
-  --texto-suave: #6b5a50;
+  --bordo: #1d5a73;
+  --bordo-escuro: #123d50;
+  --creme: #e3ecf0;
+  --creme-claro: #f5f8fa;
+  --ambar: #d8b98c;
+  --marrom: #0f2c3a;
+  --salvia: #b9cdd6;
+  --turquesa: #8fc3d1;
+  --terracota: #4a7488;
+  --texto: #0f2c3a;
+  --texto-suave: #55707e;
   --acerto: #2f6b45;
   --erro: #b3372f;
-  --fonte-titulo: var(--fonte-cinzel), "Times New Roman", serif;
+  --gradiente-hero: linear-gradient(
+    170deg,
+    #1c4a5e 0%,
+    #2f6277 45%,
+    #5f8799 100%
+  );
+  --texto-gradiente: linear-gradient(180deg, #ffffff 15%, #aebfc8 100%);
+  --raio: 22px;
+  --sombra: 0 10px 30px -12px rgba(15, 44, 58, 0.35);
+  --fonte-titulo: var(--fonte-didone), "Times New Roman", serif;
   --fonte-texto: var(--fonte-dm), system-ui, sans-serif;
 }
 
@@ -35,7 +44,8 @@ h2,
 h3 {
   font-family: var(--fonte-titulo);
   line-height: 1.15;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  font-weight: 500;
   overflow-wrap: break-word;
 }
 
@@ -67,4 +77,45 @@ img {
 .container {
   width: min(1160px, 100% - 2rem);
   margin-inline: auto;
+}
+
+.grao {
+  position: relative;
+  isolation: isolate;
+}
+.grao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.entrada-pagina {
+  animation: entrada 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+}
+@keyframes flutuar {
+  50% {
+    transform: translateY(-14px) rotate(var(--giro, 0deg));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrada-pagina {
+    animation: none;
+  }
 }
