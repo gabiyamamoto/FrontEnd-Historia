@@ -1,8 +1,10 @@
 .hero {
   position: relative;
   padding: 3.5rem 0 0;
-  color: var(--marrom);
-  border-bottom: 2px solid var(--marrom);
+  color: #fff;
+  background: var(--gradiente-hero);
+  border-radius: 0 0 40px 40px;
+  overflow: hidden;
 }
 .conteudo {
   display: grid;
@@ -18,10 +20,14 @@
   text-transform: uppercase;
 }
 .hero h1 {
-  font-size: clamp(1.8rem, 6vw, 4rem);
-  font-weight: 900;
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1;
   text-transform: uppercase;
-  color: inherit;
+  background: var(--texto-gradiente);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .texto {
   max-width: 54ch;
@@ -29,28 +35,14 @@
   font-size: 1.1rem;
 }
 .faixa {
-  opacity: 0.35;
+  opacity: 0.2;
   margin-bottom: -1px;
-}
-.salvia {
-  background: var(--salvia);
-}
-.ambar {
-  background: var(--ambar);
-}
-.turquesa {
-  background: var(--turquesa);
-}
-.terracota {
-  background: var(--terracota);
-  color: #fff;
-}
-.bordo {
-  background: var(--bordo);
-  color: var(--creme);
 }
 @media (min-width: 900px) {
   .conteudo {
     grid-template-columns: 1.4fr 1fr;
   }
+}
+.etiqueta {
+  color: var(--ambar);
 }

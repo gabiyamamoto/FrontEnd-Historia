@@ -10,7 +10,7 @@ export default function PageHero({
   children,
 }) {
   return (
-    <section className={`${styles.hero} ${styles[cor]}`}>
+    <section className={`${styles.hero} ${styles[cor]} grao`}>
       <div className={`container ${styles.conteudo}`}>
         <div>
           {etiqueta && <p className={styles.etiqueta}>{etiqueta}</p>}

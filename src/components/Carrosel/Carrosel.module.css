@@ -1,0 +1,78 @@
+.carrossel {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  min-height: 220px;
+  border-radius: var(--raio);
+  background: #0c2530;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+}
+.carrossel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 1.2s ease;
+}
+.carrossel img.ativa {
+  opacity: 1;
+  animation: zoom 7s ease-out forwards;
+}
+.carrossel figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  padding: 2.5rem 1.25rem 2rem;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(8, 25, 33, 0.85));
+  animation: legenda 0.8s 0.3s both;
+}
+.carrossel figcaption strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.carrossel figcaption span {
+  color: var(--ambar);
+  font-size: 0.8rem;
+}
+.pontos {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.9rem;
+  display: flex;
+  gap: 0.35rem;
+}
+.pontos i {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.4s;
+}
+.pontos i.ponto {
+  width: 20px;
+  background: #fff;
+}
+@keyframes zoom {
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes legenda {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrossel img.ativa {
+    animation: none;
+  }
+}
+.carrossel:not(:has(figcaption)) .pontos {
+  display: none;
+}
