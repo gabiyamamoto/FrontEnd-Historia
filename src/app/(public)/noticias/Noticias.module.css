@@ -43,6 +43,12 @@
   background: transparent;
   font-weight: 600;
   font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+.filtros button:hover {
+  transform: scale(1.04);
+  background: var(--marrom);
+  color: var(--creme);
 }
 .filtros button.ativo {
   background: var(--marrom);
