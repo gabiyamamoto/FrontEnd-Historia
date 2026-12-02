@@ -5,7 +5,7 @@ describe("Fluxo administrativo de notícias", () => {
   const noticia = {
     titulo,
     linhaFina: "Linha fina da notícia criada pelo Cypress",
-    categoria: "Teste",
+    categoria: "Tecnologia",
     data: "2026-05-01",
     autor: "Robô de Teste",
     imagem: "https://placehold.co/800x450/1D4E6B/FFFFFF?text=Teste",
@@ -35,7 +35,7 @@ describe("Fluxo administrativo de notícias", () => {
     cy.contains("a", "Nova notícia").first().click();
     cy.get("#titulo").type(noticia.titulo);
     cy.get("#linhaFina").type(noticia.linhaFina);
-    cy.get("#categoria").type(noticia.categoria);
+    cy.get("#categoria").select(noticia.categoria);
     cy.get("#data").type(noticia.data);
     cy.get("#autor").type(noticia.autor);
     cy.get("#imagem").type(noticia.imagem);

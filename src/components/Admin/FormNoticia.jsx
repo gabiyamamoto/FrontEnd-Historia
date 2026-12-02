@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import Botao from "@/components/Botao/Botao";
+import { CATEGORIAS } from "@/lib/categorias";
 import { paraInputData } from "@/lib/formatar";
 import { atualizarNoticia, criarNoticia } from "@/services/noticiasService";
 import styles from "./FormNoticia.module.css";
@@ -64,11 +65,14 @@ export default function FormNoticia({ noticia }) {
       <div className={styles.duas}>
         <div>
           <label htmlFor="categoria">Categoria</label>
-          <input
-            type="text"
-            {...campo("categoria")}
-            placeholder="Ex.: Idade Média"
-          />
+          <select {...campo("categoria")}>
+            <option value="">Selecione</option>
+            {CATEGORIAS.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
           <label htmlFor="data">Data</label>
