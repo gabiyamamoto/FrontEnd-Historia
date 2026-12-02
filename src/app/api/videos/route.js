@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/resposta";
+import { prisma } from "@/lib/prisma";
 import { ok, tratar } from "@/lib/resposta";
 
 export const GET = tratar(async () => {
