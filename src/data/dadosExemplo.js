@@ -1,6 +1,3 @@
-// Conteúdo inicial do portal (usado pelo seed) e fallback de LEITURA quando a API falha.
-// Nunca é usado para simular cadastro, edição ou exclusão.
-
 const img = (texto, cor = "1D4E6B") =>
   `https://placehold.co/800x450/${cor}/FFFFFF?text=${encodeURIComponent(texto)}`;
 
@@ -22,7 +19,7 @@ const n = (id, categoria, titulo, linhaFina, data, corpo, cor) => ({
 export const noticias = [
   n(
     1,
-    "Pré-História",
+    "História",
     "A Revolução Neolítica e o nascimento da agricultura",
     "Entenda como o cultivo de plantas mudou a forma de viver dos grupos humanos.",
     "2026-01-10",
@@ -30,7 +27,7 @@ export const noticias = [
   ),
   n(
     2,
-    "Antiguidade",
+    "História",
     "Egito Antigo: o rio Nilo e a organização de uma civilização",
     "As cheias do Nilo moldaram a economia, a religião e o poder dos faraós.",
     "2026-01-17",
@@ -38,7 +35,7 @@ export const noticias = [
   ),
   n(
     3,
-    "Antiguidade",
+    "Educação",
     "Democracia ateniense: o que era e quem participava",
     "A experiência de Atenas inspirou debates sobre participação política até hoje.",
     "2026-01-24",
@@ -46,7 +43,7 @@ export const noticias = [
   ),
   n(
     4,
-    "Antiguidade",
+    "História",
     "Roma: da República ao Império",
     "Como uma cidade da península Itálica passou a dominar o Mediterrâneo.",
     "2026-01-31",
@@ -54,7 +51,7 @@ export const noticias = [
   ),
   n(
     5,
-    "Idade Média",
+    "História",
     "Feudalismo: terra, trabalho e obrigações",
     "A sociedade medieval europeia era organizada em torno dos feudos.",
     "2026-02-07",
@@ -62,7 +59,7 @@ export const noticias = [
   ),
   n(
     6,
-    "Idade Moderna",
+    "Cultura",
     "Renascimento: novas formas de olhar o mundo",
     "Arte, ciência e humanismo transformaram a cultura europeia a partir do século XIV.",
     "2026-02-14",
@@ -70,7 +67,7 @@ export const noticias = [
   ),
   n(
     7,
-    "Idade Moderna",
+    "História",
     "Grandes Navegações e o encontro entre continentes",
     "A expansão marítima europeia mudou o mapa do mundo e trouxe consequências duradouras.",
     "2026-02-21",
@@ -78,7 +75,7 @@ export const noticias = [
   ),
   n(
     8,
-    "Idade Moderna",
+    "Cultura",
     "Povos indígenas no Brasil antes e depois de 1500",
     "Milhões de pessoas já viviam no território brasileiro antes da chegada dos europeus.",
     "2026-02-28",
@@ -86,7 +83,7 @@ export const noticias = [
   ),
   n(
     9,
-    "Idade Contemporânea",
+    "Tecnologia",
     "Revolução Industrial: máquinas, fábricas e cidades",
     "A produção mecanizada começou na Inglaterra no século XVIII e mudou o trabalho.",
     "2026-03-07",
@@ -94,7 +91,7 @@ export const noticias = [
   ),
   n(
     10,
-    "Idade Contemporânea",
+    "Vestibular",
     "Revolução Francesa e a ideia de direitos",
     "Liberdade, igualdade e fraternidade: o lema que marcou 1789.",
     "2026-03-14",
@@ -102,7 +99,7 @@ export const noticias = [
   ),
   n(
     11,
-    "Brasil",
+    "História",
     "Independência do Brasil: 1822 e seus significados",
     "O processo envolveu decisões políticas, conflitos regionais e disputas de interesses.",
     "2026-03-21",
@@ -110,7 +107,7 @@ export const noticias = [
   ),
   n(
     12,
-    "Brasil",
+    "Educação",
     "A abolição da escravidão e seus desafios",
     "A Lei Áurea, de 1888, encerrou a escravidão, mas deixou desigualdades profundas.",
     "2026-03-28",
@@ -118,7 +115,7 @@ export const noticias = [
   ),
   n(
     13,
-    "Brasil",
+    "Vestibular",
     "Era Vargas: trabalho, indústria e Estado",
     "O governo de Getúlio Vargas (1930–1945) transformou as relações de trabalho no país.",
     "2026-04-04",
@@ -126,7 +123,7 @@ export const noticias = [
   ),
   n(
     14,
-    "Brasil",
+    "História",
     "Ditadura militar e redemocratização",
     "De 1964 a 1985, o Brasil viveu um regime autoritário; a Constituição de 1988 reabriu o caminho democrático.",
     "2026-04-11",
@@ -134,7 +131,7 @@ export const noticias = [
   ),
   n(
     15,
-    "Século XX",
+    "Vestibular",
     "Primeira e Segunda Guerras Mundiais: causas e consequências",
     "Os dois conflitos mudaram fronteiras, economias e a ordem internacional.",
     "2026-04-18",
@@ -142,7 +139,7 @@ export const noticias = [
   ),
   n(
     16,
-    "Século XX",
+    "História",
     "Guerra Fria: a disputa entre EUA e URSS",
     "Sem confronto direto, as duas potências disputaram influência no mundo todo.",
     "2026-04-25",
