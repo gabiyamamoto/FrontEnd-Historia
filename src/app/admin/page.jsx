@@ -10,18 +10,18 @@ import {
   excluirNoticia,
   listarNoticiasAdmin,
 } from "@/services/noticiasService";
-import styles from "./Admin.module.css";
+import styles from "./ListaAdmin.module.css";
 
 export default function AdminNoticias() {
   const [versao, setVersao] = useState(0);
   const estado = useCarregar(listarNoticiasAdmin, [versao]);
 
   async function excluir(n) {
-    if (!window.confirm(`Deseja realmente excluir a notícia "${n.titulo}"?`))
+    if (!window.confirm(`Excluir a notícia "${n.titulo}"? Esta ação não pode ser desfeita.`))
       return;
     try {
       await excluirNoticia(n.id);
-      toast.success(`Notícia "${n.titulo}" excluída com sucesso!`);
+      toast.success("Notícia excluída com sucesso.");
       setVersao((v) => v + 1);
     } catch (erro) {
       toast.error(`Erro ao excluir notícia "${n.titulo}": ${erro.message}`);
