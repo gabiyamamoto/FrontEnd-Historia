@@ -9,7 +9,7 @@ const didone = Bodoni_Moda({
   variable: "--fonte-didone",
   weight: ["400", "500", "700", "900"],
 });
-const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm" });
+const dm = DM_Sans({ subsets: ["latin"], variable: "--fonte-dm" });
 
 export const metadata = {
   title: "História — Portal da Disciplina · SENAI Valinhos",
@@ -19,7 +19,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider>
+    <ClerkProvider localization={ptBR}>
       <html lang="pt-BR" className={`${didone.variable} ${dm.variable}`}>
         <body>
           {children}
