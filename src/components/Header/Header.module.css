@@ -52,6 +52,12 @@
   background: transparent;
   color: #fff;
   font-weight: 700;
+  transition: all 0.3s ease;
+}
+.menu:hover {
+  transform: scale(1.03);
+  background-color: var(--creme);
+  color: var(--bordo);
 }
 .nav {
   display: none;
