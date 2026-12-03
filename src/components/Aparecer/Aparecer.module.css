@@ -1,0 +1,26 @@
+.aparecer {
+  opacity: 0;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.baixo {
+  transform: translateY(28px);
+}
+.esquerda {
+  transform: translateX(-36px);
+}
+.direita {
+  transform: translateX(36px);
+}
+.aparecer.visivel {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aparecer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
