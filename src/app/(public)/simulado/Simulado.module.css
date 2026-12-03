@@ -14,18 +14,29 @@
   font-size: 0.85rem;
 }
 .questao {
+  min-width: 0;
   display: grid;
   gap: 0.75rem;
   padding: 1.5rem;
-  border: 2px solid var(--marrom);
-  border-radius: 14px;
-  background: var(--creme-claro);
+  border: 1px solid rgba(15, 44, 58, 0.1);
+  border-radius: var(--raio);
+  background: #fff;
+  box-shadow: var(--sombra);
+  animation: surgir 0.45s both;
 }
 .questao legend {
-  padding: 0 0.5rem;
+  float: left;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
   font-family: var(--fonte-titulo);
   font-size: 1.15rem;
   font-weight: 700;
+}
+.questao legend + * {
+  clear: both;
 }
 .questao label {
   display: flex;
@@ -50,13 +61,15 @@
 .painel {
   align-self: start;
   padding: 1.5rem;
-  border-radius: 14px;
-  background: var(--marrom);
-  color: var(--creme);
+  border: 1px solid rgba(15, 44, 58, 0.1);
+  border-radius: var(--raio);
+  background: linear-gradient(160deg, #ffffff, #dce9ef);
+  box-shadow: var(--sombra);
+  color: var(--marrom);
 }
 .painel h2 {
   margin-bottom: 0.5rem;
-  color: var(--ambar);
+  color: var(--bordo);
   font-size: 1.2rem;
   text-transform: uppercase;
 }
@@ -64,13 +77,14 @@
   height: 10px;
   margin: 0.75rem 0 1.25rem;
   border-radius: 999px;
-  background: rgba(255, 243, 214, 0.2);
+  background: rgba(15, 44, 58, 0.12);
   overflow: hidden;
 }
 .barra i {
   display: block;
   height: 100%;
-  background: var(--ambar);
+  background: var(--bordo);
+  transition: width 0.5s;
 }
 .mapa {
   display: grid;
@@ -79,21 +93,27 @@
 }
 .mapa button {
   aspect-ratio: 1;
-  border: 2px solid var(--creme);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--creme);
+  border: 1px solid rgba(15, 44, 58, 0.25);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--marrom);
   font-weight: 700;
+  transition:
+    transform 0.15s,
+    background 0.2s;
+}
+.mapa button:hover {
+  transform: translateY(-2px);
 }
 .mapa button.feita {
-  background: var(--salvia);
-  border-color: var(--salvia);
+  background: var(--turquesa);
+  border-color: var(--turquesa);
   color: var(--marrom);
 }
 .mapa button.atual {
-  background: var(--ambar);
-  border-color: var(--ambar);
-  color: var(--marrom);
+  background: var(--bordo);
+  border-color: var(--bordo);
+  color: #fff;
 }
 .resultado {
   display: grid;
