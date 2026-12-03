@@ -20,7 +20,7 @@
   text-transform: uppercase;
 }
 .hero h1 {
-  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  font-size: clamp(2.6rem, min(9vw, 13vh), 6.5rem);
   font-weight: 500;
   line-height: 0.98;
   text-transform: uppercase;
@@ -50,7 +50,7 @@
 }
 .palco {
   position: relative;
-  width: min(100%, 460px);
+  width: min(100%, 460px, 52vh);
   aspect-ratio: 4 / 5;
   margin: 0 auto 3rem;
 }
@@ -168,7 +168,7 @@
   display: grid;
   gap: 0.75rem;
 }
-
+/* biome-ignore lint/style/noDescendingSpecificity: seletor de apoio com especificidade menor definido depois */
 .linha span {
   padding: 1rem 1.25rem;
   border-radius: 999px;
@@ -231,5 +231,24 @@
   }
   .linha {
     grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 800px) and (max-height: 800px) {
+  .hero {
+    padding-top: 2rem;
+  }
+  .heroGrade {
+    padding-bottom: 2rem;
+  }
+  .lead {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+  .acoes {
+    margin-top: 1.25rem;
+  }
+  .palco {
+    margin-bottom: 1.5rem;
   }
 }
