@@ -1,9 +1,8 @@
+"use client";
+
 import { Estado } from "@/components/Estados/Estados";
 import { useCarregar } from "@/hooks/useCarregar";
 import { buscarNoticiaAdmin } from "@/services/noticiasService";
-
-"use client";
-
 import { use } from "react";
 import FormNoticia from "@/components/Admin/FormNoticia";
 
