@@ -44,9 +44,33 @@
 .cartao {
   min-width: 0;
   padding: 1.1rem 1.25rem;
-  border: 2px solid var(--marrom);
-  border-radius: 14px;
-  background: var(--creme);
+  border: 1px solid rgba(15, 44, 58, 0.1);
+  border-radius: var(--raio);
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+.figura {
+  grid-column: 2;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+.figura img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  transition: transform 0.8s;
+}
+.figura:hover img {
+  transform: scale(1.06);
+}
+.figura figcaption {
+  padding: 0.5rem 0.9rem;
+  background: var(--marrom);
+  color: var(--creme);
+  font-size: 0.75rem;
 }
 .cartao h3 {
   margin-bottom: 0.4rem;
@@ -73,8 +97,20 @@
     grid-row: 1;
     text-align: right;
   }
+  .figura {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .figura img {
+    height: 100%;
+    min-height: 190px;
+    max-height: 240px;
+  }
   .item:nth-child(even) .cartao {
     grid-column: 3;
     text-align: left;
+  }
+  .item:nth-child(even) .figura {
+    grid-column: 1;
   }
 }
