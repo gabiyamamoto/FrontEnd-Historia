@@ -19,7 +19,7 @@ export const listarVideos = () => lerComFallback("/videos", videos);
 export const listarIntegrantes = () =>
   lerComFallback("/integrantes", integrantes);
 
-export const listarDicas = {
+const dicasPorAba = {
   comoEstudar: () =>
     lerComFallback("/dicas/como-estudar", dicasDoTipo("COMO_ESTUDAR")),
   aprendizagem: () =>
@@ -27,3 +27,8 @@ export const listarDicas = {
   vestibulares: () =>
     lerComFallback("/dicas/vestibulares", dicasDoTipo("VESTIBULARES")),
 };
+
+export const listarDicas = Object.assign(
+  (aba) => dicasPorAba[aba](),
+  dicasPorAba,
+);
