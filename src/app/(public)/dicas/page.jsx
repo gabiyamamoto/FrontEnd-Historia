@@ -10,7 +10,7 @@ import styles from "./Dicas.module.css";
 const ABAS = [
   { chave: "comoEstudar", rotulo: "Como estudar", cor: "var(--salvia)" },
   { chave: "aprendizagem", rotulo: "Aprendizagem", cor: "var(--turquesa)" },
-  { chave: "vestibulares", rotulo: "Vestibulares", cor: "var(--ambar)" },
+  { chave: "vestibulares", rotulo: "Vestibulares", cor: "var(--salvia)" },
 ];
 
 export default function Dicas() {
