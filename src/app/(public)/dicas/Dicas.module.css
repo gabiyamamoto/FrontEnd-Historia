@@ -13,6 +13,10 @@
   border-radius: 10px;
   background: transparent;
   font-weight: 700;
+  transition: all 0.3s ease;
+}
+.abas button:hover {
+  transform: scale(1.02);
 }
 .lista {
   display: grid;
