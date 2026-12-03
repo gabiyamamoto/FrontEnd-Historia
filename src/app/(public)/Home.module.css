@@ -1,73 +1,99 @@
 .hero {
-    background: var(--creme);
-    border-bottom: 2px solid var(--marrom);
-    padding-top: 3.5rem;
+  background: var(--gradiente-hero);
+  color: #fff;
+  padding-top: 4rem;
+  border-radius: 0 0 48px 48px;
+  overflow: hidden;
 }
 .heroGrade {
-    display: grid;
-    gap: 2rem;
-    align-items: end;
-    padding-bottom: 3rem;
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+  padding-bottom: 3rem;
 }
 .etiqueta {
-    margin-bottom: 1rem;
-    color: var(--bordo);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.2rem;
-    text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: var(--ambar);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 .hero h1 {
-    font-size: clamp(2rem, 7vw, 4.8rem);
-    font-weight: 900;
-    text-transform: uppercase;
-    color: var(--marrom);
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  text-transform: uppercase;
+  background: var(--texto-gradiente);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .hero h1 span {
-    color: var(--bordo);
+  display: inline-block;
+  margin-top: 0.15em;
+  font-size: 0.55em;
+  background: linear-gradient(180deg, #c9d6dc, #6f93a3);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 .lead {
-    max-width: 52ch;
-    margin-top: 1.25rem;
-    font-size: 1.1rem;
+  max-width: 52ch;
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
 }
 .acoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
 }
-.colunas {
-    display: none;
-    justify-content: center;
-    gap: 1rem;
-    height: 260px;
-    border-bottom: 10px solid var(--marrom);
+.palco {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto 3rem;
 }
-.colunas i {
-    width: 56px;
-    align-self: flex-end;
-    height: 100%;
-    border-top: 14px solid var(--bordo);
-    background: repeating-linear-gradient(90deg, var(--ambar) 0 8px, #f3c97a 8px 16px);
-    border-radius: 6px 6px 0 0;
+.quadro {
+  position: absolute;
+  inset: 0 0 0 12%;
+  border-radius: 200px 200px var(--raio) var(--raio);
+  animation: surgir 0.9s 0.2s both;
 }
-/* Seleciona o segundo elemento filho dentro de .colunas */
-.colunas i:nth-child(2) {
-  /* Define a altura do elemento em 85% da altura do elemento pai */
-  height: 85%;
+.mini {
+  position: absolute;
+  left: 0;
+  top: 14%;
+  z-index: 2;
+  width: 30%;
+  height: 22%;
+  min-height: 0;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  animation: surgir 0.9s 0.5s both;
+}
+.torre {
+  position: absolute;
+  right: -3%;
+  bottom: -8%;
+  z-index: 3;
+  width: 58%;
+  --giro: 0deg;
+  filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.4));
+  animation:
+    surgir 1s 0.7s both,
+    flutuar 7s 1.7s ease-in-out infinite;
 }
 .greca {
-    color: var(--bordo);
-    opacity: 0.35;
+  color: #fff;
+  opacity: 0.15;
 }
-.secao{
-    padding-top: 4rem;
+.secao {
+  padding-top: 4rem;
 }
 .titulo {
-    margin-bottom: 1.5rem;
-    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
-    text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
 }
 .cabecalho {
   display: flex;
@@ -88,9 +114,9 @@
   gap: 1.25rem;
 }
 .civ {
-  padding: 1.5rem;
-  border: 2px solid var(--marrom);
-  border-radius: 14px;
+  padding: 1.75rem;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
 }
 .civ h3 {
   margin: 0.75rem 0 0.5rem;
@@ -102,15 +128,15 @@
   opacity: 0.6;
 }
 .egito {
-  background: var(--creme);
-  color: var(--terracota);
+  background: linear-gradient(160deg, #efe2cb, #d8b98c);
+  color: #8a6a3d;
 }
 .egito h3,
 .egito p {
-  color: var(--marrom);
+  color: #0f2c3a;
 }
 .grecia {
-  background: var(--marrom);
+  background: linear-gradient(160deg, #2f6277, #1c4a5e);
   color: var(--ambar);
 }
 .grecia h3,
@@ -118,7 +144,7 @@
   color: var(--creme);
 }
 .roma {
-  background: var(--bordo);
+  background: linear-gradient(160deg, #0f2c3a, #17404f);
   color: var(--ambar);
 }
 .roma h3,
@@ -128,7 +154,9 @@
 .periodos {
   margin-top: 4rem;
   padding: 3.5rem 0;
-  background: var(--marrom);
+  background: linear-gradient(180deg, #17404f, #0c2530);
+  border-radius: 40px;
+  margin-inline: 0.5rem;
 }
 .tituloClaro {
   margin-bottom: 1.5rem;
@@ -140,10 +168,11 @@
   display: grid;
   gap: 0.75rem;
 }
-/* biome-ignore lint/style/noDescendingSpecificity: seletor de apoio com especificidade menor definido depois */
+
 .linha span {
   padding: 1rem 1.25rem;
-  border-radius: 10px;
+  border-radius: 999px;
+  text-align: center;
   color: var(--marrom);
   font-family: var(--fonte-titulo);
   font-weight: 700;
@@ -153,16 +182,18 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1.5rem;
-  border: 2px solid var(--marrom);
-  border-radius: 14px;
-  background: var(--creme-claro);
+  padding: 1.75rem;
+  border: 1px solid rgba(15, 44, 58, 0.1);
+  border-radius: var(--raio);
+  height: 100%;
+  background: #fff;
+  box-shadow: var(--sombra);
   transition:
-    transform 0.15s,
-    background 0.15s;
+    transform 0.2s,
+    background 0.2s;
 }
 .atalho:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   background: var(--creme);
 }
 .atalho svg {
@@ -173,8 +204,10 @@
 .cta {
   margin-top: 4rem;
   padding: 3rem 0;
-  background: var(--ambar);
-  border-block: 2px solid var(--marrom);
+  background: var(--gradiente-hero);
+  color: #fff;
+  border-radius: 40px;
+  margin-inline: 0.5rem;
 }
 .ctaConteudo {
   display: grid;
@@ -182,6 +215,7 @@
   justify-items: start;
 }
 .ctaConteudo h2 {
+  color: #fff;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   text-transform: uppercase;
 }
@@ -189,8 +223,8 @@
   .heroGrade {
     grid-template-columns: 1.5fr 1fr;
   }
-  .colunas {
-    display: flex;
+  .palco {
+    margin-right: 0;
   }
   .tres {
     grid-template-columns: repeat(3, 1fr);
