@@ -16,11 +16,11 @@ export default function Footer() {
             SENAI Valinhos.
           </p>
           <div className={styles.paleta} aria-hidden="true">
-            <i style={{ background: "#e8a83c" }} />
-            <i style={{ background: "#b8ccb9" }} />
-            <i style={{ background: "#7ec4cb" }} />
-            <i style={{ background: "#a25b42" }} />
-            <i style={{ background: "#fff3d6" }} />
+            <i style={{ background: "#d8b98c" }} />
+            <i style={{ background: "#b9cdd6" }} />
+            <i style={{ background: "#8fc3d1" }} />
+            <i style={{ background: "#4a7488" }} />
+            <i style={{ background: "#e3ecf0" }} />
           </div>
         </div>
         <nav aria-label="Rodapé">
