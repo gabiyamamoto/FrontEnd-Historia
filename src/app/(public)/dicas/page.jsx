@@ -10,12 +10,12 @@ import styles from "./Dicas.module.css";
 const ABAS = [
   { chave: "comoEstudar", rotulo: "Como estudar", cor: "var(--salvia)" },
   { chave: "aprendizagem", rotulo: "Aprendizagem", cor: "var(--turquesa)" },
-  { chave: "vestibulares", rotulo: "Vestibulares", cor: "var(--salvia)" },
+  { chave: "vestibulares", rotulo: "Vestibulares", cor: "var(--ambar)" },
 ];
 
 export default function Dicas() {
   const [aba, setAba] = useState("comoEstudar");
-  const estado = useCarregar(listarDicas[aba], [aba]);
+  const estado = useCarregar(() => listarDicas(aba), [aba]);
   const cor = ABAS.find((a) => a.chave === aba).cor;
 
   return (
@@ -45,8 +45,8 @@ export default function Dicas() {
         <Estado estado={estado}>
           {(lista) => (
             <ol className={styles.lista} style={{ "--cor": cor }}>
-              {lista.map((d) => (
-                <li key={d.id}>
+              {lista.map((d, i) => (
+                <li key={d.id} style={{ "--i": i }}>
                   <span className={styles.num}>{d.numero}</span>
                   <div>
                     <h3>{d.nome}</h3>
