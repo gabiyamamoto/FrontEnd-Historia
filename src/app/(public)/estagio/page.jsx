@@ -7,15 +7,6 @@ import { useCarregar } from "@/hooks/useCarregar";
 import { listarEstagio } from "@/services/conteudoService";
 import styles from "./Estagio.module.css";
 
-const CURSOS = {
-  1: { curso: "Mecatrônica e Automação", icone: "🤖", cor: "var(--turquesa)", foto: "mecatronica.png" },
-  2: { curso: "Desenvolvimento de Sistemas", icone: "💻", cor: "var(--bordo)", foto: "sistemas.png" },
-  3: { curso: "Eletrotécnica", icone: "⚡", cor: "var(--ambar)", foto: "eletrotecnica.png" },
-  4: { curso: "Mecânica e Usinagem", icone: "⚙️", cor: "var(--terracota)", foto: "mecanica.png" },
-  5: { curso: "Logística", icone: "🚚", cor: "var(--salvia)", foto: "logistica.png" },
-  6: { curso: "Segurança do Trabalho", icone: "🦺", cor: "var(--turquesa)", foto: "seguranca.png" },
-};
-
 export default function Estagio() {
   const estado = useCarregar(listarEstagio);
   return (
@@ -32,32 +23,16 @@ export default function Estagio() {
             <>
               <div className={styles.grade}>
                 {lista.map((e, i) => {
-                  const c = CURSOS[e.numero] ?? {
-                    curso: "SENAI Valinhos",
-                    icone: "🎓",
-                    cor: "var(--turquesa)",
-                  };
-                  const [cargo, local] = e.titulo.split(" · ");
+                  const [curso, cargo] = e.titulo.split(" · ");
                   return (
                     <Aparecer key={e.id} atraso={i * 80}>
                       <article className={styles.card}>
-                        <div
-                          className={styles.banner}
-                          style={{
-                            "--cor": c.cor,
-                            "--foto": c.foto
-                              ? `url(/img/estagio/${c.foto})`
-                              : "none",
-                          }}
-                        >
-                          <span className={styles.icone} aria-hidden="true">
-                            {c.icone}
-                          </span>
-                          <span className={styles.curso}>{c.curso}</span>
+                        <div className={styles.topo}>
+                          <span className={styles.curso}>{curso}</span>
                         </div>
                         <div className={styles.corpo}>
-                          <h3>{cargo}</h3>
-                          {local && <p className={styles.local}> {local}</p>}
+                          <p className={styles.rotulo}>Oportunidade de estágio</p>
+                          <h3>{cargo ?? curso}</h3>
                           <p>{e.descricao}</p>
                         </div>
                       </article>
@@ -66,9 +41,8 @@ export default function Estagio() {
                 })}
               </div>
               <p className={styles.aviso}>
-                Para se candidatar, procure a coordenação do SENAI Valinhos com
-                currículo e declaração de matrícula. Confirme as vagas vigentes
-                com a unidade.
+                Confirme as regras e as oportunidades do seu curso diretamente
+                com a coordenação do SENAI Valinhos.
               </p>
             </>
           )}
