@@ -1,15 +1,45 @@
 .secao {
   padding-top: 2.5rem;
 }
+.grupo {
+  max-width: 1000px;
+  margin: 0 auto 2.5rem;
+}
+.cabeca {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--raio);
+  background: linear-gradient(135deg, var(--cor), rgba(15, 44, 58, 0.92));
+  color: #fff;
+  box-shadow: var(--sombra);
+}
+.cabeca h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+}
+.cabeca p {
+  font-size: 0.9rem;
+  opacity: 0.92;
+}
+.icone {
+  flex: none;
+  font-size: 2.6rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
 .grade {
   display: grid;
-  gap: 1.25rem;
-  max-width: 1000px;
-  margin-inline: auto;
+  gap: 1rem;
 }
 .card {
   height: 100%;
-  overflow: hidden;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1.1rem 1.25rem 1.3rem;
+  border-top: 5px solid var(--cor);
   border-radius: var(--raio);
   background: #fff;
   box-shadow: var(--sombra);
@@ -21,64 +51,13 @@
   transform: translateY(-6px);
   box-shadow: 0 18px 36px -14px rgba(15, 44, 58, 0.45);
 }
-.banner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.4rem;
-  min-height: 150px;
-  padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, var(--cor), rgba(15, 44, 58, 0.9));
-  color: #fff;
-  overflow: hidden;
-}
-.banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--foto);
-  background-size: cover;
-  background-position: center;
-  opacity: 0.45;
-  transition: transform 0.8s;
-}
-.card:hover .banner::before {
-  transform: scale(1.08);
-}
-.icone {
-  position: absolute;
-  top: 0.8rem;
-  right: 1rem;
-  font-size: 3rem;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
-}
-.curso {
-  position: relative;
-  align-self: flex-start;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(8, 25, 33, 0.7);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.corpo {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1.1rem 1.25rem 1.4rem;
-}
-.corpo h3 {
+.card h3 {
   font-family: var(--fonte-titulo);
-  font-size: 1.1rem;
-}
-.local {
-  color: var(--terracota);
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
 }
 .aviso {
   max-width: 700px;
-  margin: 2rem auto 0;
+  margin: 0 auto;
   text-align: center;
   color: var(--texto-suave);
   font-size: 0.9rem;

@@ -7,13 +7,22 @@ import { useCarregar } from "@/hooks/useCarregar";
 import { listarEstagio } from "@/services/conteudoService";
 import styles from "./Estagio.module.css";
 
-const CURSOS = {
-  1: { curso: "Mecatrônica e Automação", icone: "🤖", cor: "var(--turquesa)", foto: "mecatronica.png" },
-  2: { curso: "Desenvolvimento de Sistemas", icone: "💻", cor: "var(--bordo)", foto: "sistemas.png" },
-  3: { curso: "Eletrotécnica", icone: "⚡", cor: "var(--ambar)", foto: "eletrotecnica.png" },
-  4: { curso: "Mecânica e Usinagem", icone: "⚙️", cor: "var(--terracota)", foto: "mecanica.png" },
-  5: { curso: "Logística", icone: "🚚", cor: "var(--salvia)", foto: "logistica.png" },
-  6: { curso: "Segurança do Trabalho", icone: "🦺", cor: "var(--turquesa)", foto: "seguranca.png" },
+const CATEGORIAS = {
+  "Cursos Técnicos": {
+    icone: "🎓",
+    cor: "var(--turquesa)",
+    sub: "2 anos, gratuitos. Os mais disputados da unidade, costumam abrir turmas semestralmente.",
+  },
+  "Aprendizagem Industrial": {
+    icone: "🛠️",
+    cor: "var(--terracota)",
+    sub: "Jovem Aprendiz: cursos gratuitos para quem está entrando no mercado de trabalho.",
+  },
+  "Cursos Livres": {
+    icone: "⚡",
+    cor: "var(--ambar)",
+    sub: "Curta duração. Oficinas com turmas frequentes para qualificação rápida.",
+  },
 };
 
 export default function Estagio() {
@@ -28,50 +37,64 @@ export default function Estagio() {
       />
       <section className={`container ${styles.secao}`}>
         <Estado estado={estado}>
-          {(lista) => (
-            <>
-              <div className={styles.grade}>
-                {lista.map((e, i) => {
-                  const c = CURSOS[e.numero] ?? {
-                    curso: "SENAI Valinhos",
+          {(lista) => {
+            const grupos = [];
+            for (const e of lista) {
+              const [categoria, nome] = e.titulo.split(" · ");
+              let g = grupos.find((x) => x.categoria === categoria);
+              if (!g) {
+                g = { categoria, itens: [] };
+                grupos.push(g);
+              }
+              g.itens.push({ ...e, nome: nome ?? e.titulo });
+            }
+            return (
+              <>
+                {grupos.map((g) => {
+                  const c = CATEGORIAS[g.categoria] ?? {
                     icone: "🎓",
                     cor: "var(--turquesa)",
+                    sub: "",
                   };
-                  const [cargo, local] = e.titulo.split(" · ");
                   return (
-                    <Aparecer key={e.id} atraso={i * 80}>
-                      <article className={styles.card}>
-                        <div
-                          className={styles.banner}
-                          style={{
-                            "--cor": c.cor,
-                            "--foto": c.foto
-                              ? `url(/img/estagio/${c.foto})`
-                              : "none",
-                          }}
+                    <div key={g.categoria} className={styles.grupo}>
+                      <Aparecer>
+                        <header
+                          className={styles.cabeca}
+                          style={{ "--cor": c.cor }}
                         >
                           <span className={styles.icone} aria-hidden="true">
                             {c.icone}
                           </span>
-                          <span className={styles.curso}>{c.curso}</span>
-                        </div>
-                        <div className={styles.corpo}>
-                          <h3>{cargo}</h3>
-                          {local && <p className={styles.local}> {local}</p>}
-                          <p>{e.descricao}</p>
-                        </div>
-                      </article>
-                    </Aparecer>
+                          <div>
+                            <h2>{g.categoria}</h2>
+                            {c.sub && <p>{c.sub}</p>}
+                          </div>
+                        </header>
+                      </Aparecer>
+                      <div className={styles.grade}>
+                        {g.itens.map((e, i) => (
+                          <Aparecer key={e.id} atraso={i * 80}>
+                            <article
+                              className={styles.card}
+                              style={{ "--cor": c.cor }}
+                            >
+                              <h3>{e.nome}</h3>
+                              <p>{e.descricao}</p>
+                            </article>
+                          </Aparecer>
+                        ))}
+                      </div>
+                    </div>
                   );
                 })}
-              </div>
-              <p className={styles.aviso}>
-                Para se candidatar, procure a coordenação do SENAI Valinhos com
-                currículo e declaração de matrícula. Confirme as vagas vigentes
-                com a unidade.
-              </p>
-            </>
-          )}
+                <p className={styles.aviso}>
+                  Confirme turmas, datas e inscrições diretamente com o SENAI
+                  Valinhos.
+                </p>
+              </>
+            );
+          }}
         </Estado>
       </section>
     </>
