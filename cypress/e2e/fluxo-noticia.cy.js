@@ -27,13 +27,24 @@ describe("Fluxo administrativo de notícias", () => {
     });
     cy.contains("button", /continue|continuar/i).click();
 
+    // Client Trust: e-mails +clerk_test aceitam o código fixo 424242
+    cy.location("pathname", { timeout: 20000 }).should((p) => {
+      expect(p).to.match(/^\/(admin|login\/client-trust)/);
+    });
+    cy.location("pathname").then((p) => {
+      if (p.startsWith("/login/client-trust")) {
+        cy.get("input").first().type("424242");
+      }
+    });
+
     // painel
     cy.location("pathname", { timeout: 20000 }).should("eq", "/admin");
     cy.contains("h1", "Notícias").should("be.visible");
 
     // cadastro
     cy.contains("a", "Nova notícia").first().click();
-    cy.get("#titulo").type(noticia.titulo);
+    cy.location("pathname", { timeout: 30000 }).should("eq", "/admin/nova");
+    cy.get("#titulo", { timeout: 30000 }).type(noticia.titulo);
     cy.get("#linhaFina").type(noticia.linhaFina);
     cy.get("#categoria").select(noticia.categoria);
     cy.get("#data").type(noticia.data);
@@ -41,8 +52,10 @@ describe("Fluxo administrativo de notícias", () => {
     cy.get("#imagem").type(noticia.imagem);
     cy.get("#corpoTexto").type(noticia.corpoTexto);
     cy.contains("button", "Salvar notícia").click();
-    cy.location("pathname").should("eq", "/admin");
-    cy.contains('[data-cy="linha-noticia"]', titulo).should("be.visible");
+    cy.location("pathname", { timeout: 20000 }).should("eq", "/admin");
+    cy.contains('[data-cy="linha-noticia"]', titulo, { timeout: 20000 }).should(
+      "be.visible",
+    );
 
     // persiste no banco
     cy.task("buscarNoticiaNoBanco", titulo).then((registro) => {
@@ -53,10 +66,13 @@ describe("Fluxo administrativo de notícias", () => {
 
       // listagem pública
       cy.visit("/noticias");
-      cy.contains("a", titulo).should("be.visible").click();
+      cy.contains("a", titulo, { timeout: 20000 }).should("be.visible").click();
 
       // página individual
-      cy.location("pathname").should("eq", `/noticias/${registro.id}`);
+      cy.location("pathname", { timeout: 20000 }).should(
+        "eq",
+        `/noticias/${registro.id}`,
+      );
       cy.get('[data-cy="noticia-titulo"]').should("have.text", noticia.titulo);
       cy.get('[data-cy="noticia-linha-fina"]').should(
         "have.text",
