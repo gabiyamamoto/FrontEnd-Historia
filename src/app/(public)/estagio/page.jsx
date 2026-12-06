@@ -4,10 +4,17 @@ import Aparecer from "@/components/Aparecer/Aparecer";
 import { Estado } from "@/components/Estados/Estados";
 import PageHero from "@/components/PageHero/PageHero";
 import { useCarregar } from "@/hooks/useCarregar";
-import { PINTURAS } from "@/lib/pinturas";
-import { romano } from "@/lib/romano";
 import { listarEstagio } from "@/services/conteudoService";
 import styles from "./Estagio.module.css";
+
+const CURSOS = {
+  1: { curso: "Mecatrônica e Automação", icone: "🤖", cor: "var(--turquesa)", foto: "mecatronica.png" },
+  2: { curso: "Desenvolvimento de Sistemas", icone: "💻", cor: "var(--bordo)", foto: "sistemas.png" },
+  3: { curso: "Eletrotécnica", icone: "⚡", cor: "var(--ambar)", foto: "eletrotecnica.png" },
+  4: { curso: "Mecânica e Usinagem", icone: "⚙️", cor: "var(--terracota)", foto: "mecanica.png" },
+  5: { curso: "Logística", icone: "🚚", cor: "var(--salvia)", foto: "logistica.png" },
+  6: { curso: "Segurança do Trabalho", icone: "🦺", cor: "var(--turquesa)", foto: "seguranca.png" },
+};
 
 export default function Estagio() {
   const estado = useCarregar(listarEstagio);
@@ -16,44 +23,53 @@ export default function Estagio() {
       <PageHero
         etiqueta="Estágio"
         titulo="Estágio"
-        texto="Orientações para os estudantes dos cursos do SENAI Valinhos."
+        texto="Informações educativas sobre estágios e oportunidades profissionais relacionadas aos cursos do SENAI Valinhos."
         cor="turquesa"
       />
       <section className={`container ${styles.secao}`}>
         <Estado estado={estado}>
           {(lista) => (
             <>
-              <div className={styles.galeria}>
-                {[3, 1, 0].map((n, i) => (
-                  <Aparecer
-                    key={PINTURAS[n].src}
-                    as="figure"
-                    atraso={i * 120}
-                    className={styles.foto}
-                  >
-                    {/* biome-ignore lint/performance/noImgElement: imagem estática local */}
-                    <img src={PINTURAS[n].src} alt={PINTURAS[n].titulo} />
-                    <figcaption>{PINTURAS[n].titulo}</figcaption>
-                  </Aparecer>
-                ))}
+              <div className={styles.grade}>
+                {lista.map((e, i) => {
+                  const c = CURSOS[e.numero] ?? {
+                    curso: "SENAI Valinhos",
+                    icone: "🎓",
+                    cor: "var(--turquesa)",
+                  };
+                  const [cargo, local] = e.titulo.split(" · ");
+                  return (
+                    <Aparecer key={e.id} atraso={i * 80}>
+                      <article className={styles.card}>
+                        <div
+                          className={styles.banner}
+                          style={{
+                            "--cor": c.cor,
+                            "--foto": c.foto
+                              ? `url(/img/estagio/${c.foto})`
+                              : "none",
+                          }}
+                        >
+                          <span className={styles.icone} aria-hidden="true">
+                            {c.icone}
+                          </span>
+                          <span className={styles.curso}>{c.curso}</span>
+                        </div>
+                        <div className={styles.corpo}>
+                          <h3>{cargo}</h3>
+                          {local && <p className={styles.local}> {local}</p>}
+                          <p>{e.descricao}</p>
+                        </div>
+                      </article>
+                    </Aparecer>
+                  );
+                })}
               </div>
-              <p className={styles.dica}>
-                Toque em um item para abrir ou fechar os detalhes.
+              <p className={styles.aviso}>
+                Para se candidatar, procure a coordenação do SENAI Valinhos com
+                currículo e declaração de matrícula. Confirme as vagas vigentes
+                com a unidade.
               </p>
-              <div className={styles.lista}>
-                {lista.map((e, i) => (
-                  <Aparecer key={e.id} atraso={i * 80}>
-                    <details className={styles.item} open={i === 0}>
-                      <summary>
-                        <span className={styles.num}>{romano(e.numero)}</span>
-                        <span className={styles.titulo}>{e.titulo}</span>
-                        <span className={styles.mais} aria-hidden="true" />
-                      </summary>
-                      <p>{e.descricao}</p>
-                    </details>
-                  </Aparecer>
-                ))}
-              </div>
             </>
           )}
         </Estado>
