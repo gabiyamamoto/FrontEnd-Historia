@@ -36,7 +36,7 @@ export default function Noticias() {
   const categorias = estado.dados
     ? ["Todas", ...new Set(estado.dados.map((n) => n.categoria))]
     : [];
-  const termo = busca.trim().toLowerCase().replace(/^#/, "");
+  const termo = busca.trim().toLowerCase().replace(/^#\s*/, "");
 
   return (
     <>
@@ -58,19 +58,19 @@ export default function Noticias() {
       <section className={`container ${styles.secao}`}>
         <Estado estado={estado} vazio="Ainda não há notícias publicadas.">
           {(lista) => {
-            // Um ID exato tem prioridade; caso contrário, busca no título e na linha fina.
+            //um id exato tem prioridade. caso contrário, busca no titulo e na linha fina.
             const porId = termo && lista.some((n) => String(n.id) === termo);
             const filtradas = lista
-              .filter(
-                (n) =>
+              .filter((n) => {
+                if (porId) return String(n.id) === termo;
+                return (
                   (categoria === "Todas" || n.categoria === categoria) &&
                   (!termo ||
-                    (porId
-                      ? String(n.id) === termo
-                      : `${n.titulo} ${n.linhaFina}`
-                          .toLowerCase()
-                          .includes(termo))),
-              )
+                    `${n.titulo} ${n.linhaFina ?? ""}`
+                      .toLowerCase()
+                      .includes(termo))
+                );
+              })
               .sort(ORDENS[ordem].fn);
             return (
               <>

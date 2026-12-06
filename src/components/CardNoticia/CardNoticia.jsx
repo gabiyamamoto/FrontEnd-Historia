@@ -14,7 +14,7 @@ export default function CardNoticia({ noticia }) {
         loading="lazy"
       />
       <div className={styles.corpo}>
-        <span className={styles.categoria}>{noticia.categoria}</span>
+        <span className={styles.categoria}>{noticia.categoria} · #{noticia.id}</span>
         <h3 className={styles.titulo}>
           <Link href={`/noticias/${noticia.id}`}>{noticia.titulo}</Link>
         </h3>
